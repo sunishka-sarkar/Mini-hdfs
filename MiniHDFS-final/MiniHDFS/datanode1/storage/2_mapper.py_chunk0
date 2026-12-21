@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+import sys
+
+for line in sys.stdin:
+    line = line.strip()
+    try:
+        movie, rating = line.split(",")
+        print(f"{movie}\t{rating}")
+    except:
+        continue

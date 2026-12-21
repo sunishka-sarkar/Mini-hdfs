@@ -1,0 +1,21 @@
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.appName("SparkSQLHandson").getOrCreate()
+
+df = spark.read.option("header", "true").option("inferSchema", "true").csv("employees.csv")
+df.createOrReplaceTempView("employees")
+
+# 1) Display all employees in the IT department.
+spark.sql("SELECT * FROM employees WHERE department = 'IT'").show()
+
+# 2) Find the average salary of employees in each department.
+spark.sql("SELECT department, AVG(salary) as avg_salary FROM employees GROUP BY department").show()
+
+# 3) List the names of employees earning more than 50,000.
+spark.sql("SELECT name, salary FROM employees WHERE salary > 50000").show()
+
+# 4) Find the youngest employee and their department.
+spark.sql("SELECT name, age, department FROM employees ORDER BY age ASC LIMIT 1").show()
+
+# 5) Count the number of employees in each city.
+spark.sql("SELECT city, COUNT(*) AS emp_count FROM employees GROUP BY city").show()
